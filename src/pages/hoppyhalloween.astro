@@ -24,6 +24,8 @@ const theme = [
   `--hh-ink:${hex(hh.color_text, "#1D2B27")}`,
 ].join(";");
 
+const vampire = String(hh.style_theme ?? "").toLowerCase() === "vampire";
+
 const keyDates: { label: string; date: string; badge?: string }[] = Array.isArray(hh.key_dates) ? hh.key_dates : [];
 const schedule: { label: string; time: string }[] = Array.isArray(hh.schedule) ? hh.schedule : [];
 const addressLines = String(hh.venue_address ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
@@ -41,14 +43,27 @@ const tz = "America/Chicago";
 const longDate = (d: Date) => new Date(d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: tz });
 ---
 <Base title={hh.hero_title || "Hoppy Halloween Challenge"} description={hh.intro ? String(hh.intro).slice(0, 155) : undefined}>
-  <div class="hh" style={theme}>
+  {vampire && <link slot="head" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Nosifer&display=swap" rel="stylesheet">}
+  <div class={vampire ? "hh hh--vampire" : "hh"} style={theme}>
 
     <div class="hero">
       {hh.banner && <Image image={hh.banner} alt={hh.banner.alt || `${hh.hero_title ?? "Hoppy Halloween"} banner`} class="hero__img" />}
       <div class="hero-title">
+        {vampire && (
+          <div class="bats" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <svg class={`bat bat--${n}`} viewBox="0 0 64 32" fill="currentColor"><path d="M32 10c1.6 0 2.6-2.4 3.2-4.2.5 1.6 1 3 1 4.2 3.6-.2 6.6 1.4 9.2 4.2 3-3.6 7.6-5.2 12.6-4.4-3 2-4.6 5-4.6 8.6-3-1.8-6.4-1.6-9 .6-1.6-2.4-4.2-3.6-7-3.2-1.2 3.2-3.2 5.8-5.4 8.2-2.2-2.4-4.2-5-5.4-8.2-2.8-.4-5.4.8-7 3.2-2.6-2.2-6-2.4-9-.6 0-3.6-1.6-6.6-4.6-8.6 5-.8 9.6.8 12.6 4.4 2.6-2.8 5.6-4.4 9.2-4.2 0-1.2.5-2.6 1-4.2.6 1.8 1.6 4.2 3.2 4.2z"/></svg>
+            ))}
+          </div>
+        )}
         <h1>{hh.hero_title || "Hoppy Halloween Challenge"}</h1>
         {hh.hero_subtitle && <p>{hh.hero_subtitle}</p>}
       </div>
+      {vampire && (
+        <svg class="drips" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+          <path d="M0 0h1200v14c-14 0-18 6-20 16-2 10-10 10-12 0-2-10-8-16-24-16-30 0-40 4-46 24-4 14-14 14-16 0-3-18-14-24-40-24-24 0-36 2-40 10-3 6-10 6-12 0-4-10-16-10-40-10s-30 6-34 30c-3 20-15 20-18 0-4-24-14-30-38-30-26 0-38 4-42 14-3 8-11 8-13 0-3-10-15-14-45-14-24 0-34 6-38 20-3 12-12 12-14 0-3-14-12-20-34-20-30 0-40 6-44 34-3 22-16 22-19 0-4-28-16-34-41-34-22 0-34 4-38 12-3 6-10 6-12 0-4-8-16-12-36-12-26 0-36 8-40 22-3 12-12 12-14 0-4-14-14-22-36-22-24 0-34 4-38 16-3 9-11 9-13 0-4-12-14-16-41-16-20 0-30 6-34 26-3 16-14 16-17 0-4-20-14-26-38-26C30 14 22 20 18 30c-3 8-10 8-12 0C4 20 2 14 0 14z"/>
+        </svg>
+      )}
     </div>
 
     {(hh.intro || hh.button_label) && (
@@ -184,6 +199,61 @@ const longDate = (d: Date) => new Date(d).toLocaleDateString("en-US", { weekday:
   .next { margin: 48px 0 0; padding: 40px 0; background: var(--hh-gold-light); border-top: 1px solid color-mix(in srgb, var(--hh-gold) 30%, transparent); }
   .next h3 { color: var(--hh-green); margin-bottom: .2em; }
   .next p { margin: 0; }
+
+  /* ---------- Vampire style (Admin > Hoppy Halloween > Page style) ---------- */
+  .hh--vampire { --v-ivory: #F3E9E6; --v-rose: #F2A7AE; --v-card: #1B0D11; --v-line: rgba(200, 16, 46, .28);
+    background: radial-gradient(ellipse 120% 60% at 50% 0%, #2B0B12 0%, var(--hh-cream) 55%) var(--hh-cream); }
+  .hh--vampire a { color: var(--v-rose); text-decoration-color: color-mix(in srgb, var(--hh-accent, var(--hh-gold)) 70%, transparent); }
+  .hh--vampire a:hover { color: #fff; }
+
+  .hh--vampire .hero { position: relative; background: radial-gradient(ellipse at 50% 120%, #3A0912 0%, var(--hh-green-deep) 60%); }
+  .hh--vampire .hero-title { position: relative; overflow: hidden; background: transparent; padding: 44px 24px 64px; }
+  .hh--vampire .hero-title h1 { position: relative; font-family: "Nosifer", "Montserrat", sans-serif; font-weight: 400; font-size: clamp(1.9rem, 5vw, 3.4rem); letter-spacing: .02em; color: var(--v-ivory); text-shadow: 0 0 18px rgba(200, 16, 46, .55), 0 2px 0 #000; }
+  .hh--vampire .hero-title p { position: relative; font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .32em; color: var(--v-rose); }
+
+  .drips { display: block; width: 100%; height: clamp(28px, 4vw, 54px); margin-top: -1px; color: var(--hh-green); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
+  .hh--vampire .hero { padding-bottom: 0; }
+
+  .hh--vampire .hero-title::before { content: ""; position: absolute; top: 16px; right: 4vw; width: clamp(64px, 7.5vw, 112px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #FFF6EE 0%, #F1D9C9 45%, #C9A08E 100%); box-shadow: 0 0 60px 18px rgba(255, 214, 200, .18), 0 0 140px 40px rgba(200, 16, 46, .18); opacity: .9; }
+  .bats { position: absolute; inset: 0; pointer-events: none; color: #050203; }
+  .bat { position: absolute; width: 46px; height: auto; opacity: .9; filter: drop-shadow(0 0 1px rgba(255, 180, 180, .5)) drop-shadow(0 0 8px rgba(200, 16, 46, .45)); }
+  .bat--1 { top: 18%; left: 8%; width: 54px; }
+  .bat--2 { top: 58%; left: 16%; width: 34px; }
+  .bat--3 { top: 14%; right: calc(4vw + 20px); width: 46px; opacity: 1; }
+  .bat--4 { top: 34%; right: calc(4vw - 6px); width: 26px; opacity: 1; }
+  .bat--5 { top: 6%; left: 46%; width: 26px; opacity: .6; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bat { animation: flap .5s ease-in-out infinite alternate, hover 6s ease-in-out infinite; transform-origin: center; }
+    .bat--2 { animation-delay: .15s, -2s; } .bat--3 { animation-delay: .3s, -4s; } .bat--4 { animation-delay: .1s, -1s; } .bat--5 { animation-delay: .25s, -3s; }
+  }
+  @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(.55); } }
+  @keyframes hover { 0%, 100% { translate: 0 0; } 50% { translate: 10px -12px; } }
+  @media (max-width: 760px) { .bat--2, .bat--4, .bat--5 { display: none; } .hh--vampire .hero-title::before { top: 10px; right: 10px; width: 54px; } .bat--3 { right: 30px; width: 30px; } }
+
+  .hh--vampire .band { background: linear-gradient(180deg, var(--hh-gold-light), var(--hh-cream)); border: 0; margin-top: -1px; }
+  .hh--vampire .band p { color: var(--v-ivory); }
+  .hh--vampire .band small { color: color-mix(in srgb, var(--v-ivory) 60%, transparent); }
+  .hh--vampire .hh-btn { background: linear-gradient(180deg, var(--hh-green-soft), var(--hh-green)); color: #fff; border: 1px solid rgba(255, 255, 255, .12); border-bottom: 3px solid #3A0610; font-family: "Cinzel", serif; letter-spacing: .08em; box-shadow: 0 0 0 0 rgba(200, 16, 46, 0); transition: transform .15s, box-shadow .25s; }
+  .hh--vampire .hh-btn:hover { color: #fff; background: linear-gradient(180deg, var(--hh-green-soft), var(--hh-green)); box-shadow: 0 0 24px 2px rgba(200, 16, 46, .55); transform: translateY(-2px); }
+
+  .hh--vampire .block h2, .hh--vampire .questions h2 { font-family: "Cinzel", serif; font-weight: 800; letter-spacing: .06em; color: var(--v-ivory); }
+  .hh--vampire .block h2::after { height: 1px; background: linear-gradient(90deg, var(--hh-accent, var(--hh-gold)), transparent); }
+  .hh--vampire .block h2::before { content: "✠"; color: var(--hh-gold); font-size: .8em; }
+
+  .hh--vampire .hh-card { background: linear-gradient(180deg, #21101A 0%, var(--v-card) 100%); border: 1px solid var(--v-line); box-shadow: 0 14px 34px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04); color: var(--v-ivory); }
+  .hh--vampire td { border-bottom-color: var(--v-line); }
+  .hh--vampire tr:nth-child(even) td { background: rgba(255, 255, 255, .025); }
+  .hh--vampire td:last-child { color: var(--v-rose); font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .03em; }
+  .hh--vampire .open { background: var(--hh-gold); color: #fff; box-shadow: 0 0 12px rgba(200, 16, 46, .6); }
+  .hh--vampire .venue { border-left-color: var(--hh-gold); }
+  .hh--vampire .venue .date { color: var(--v-rose); font-family: "Cinzel", serif; letter-spacing: .04em; }
+  .hh--vampire .note, .hh--vampire .history { color: color-mix(in srgb, var(--v-ivory) 62%, transparent); }
+
+  .hh--vampire .callout { background: linear-gradient(135deg, var(--hh-green) 0%, #3A0610 100%); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 0 40px rgba(200, 16, 46, .25); }
+  .hh--vampire .callout a { color: #FFD1D6; }
+
+  .hh--vampire .next { background: linear-gradient(180deg, var(--hh-cream), var(--hh-gold-light)); border-top: 1px solid var(--v-line); }
+  .hh--vampire .next h3 { font-family: "Cinzel", serif; color: var(--v-ivory); letter-spacing: .05em; }
 
   @media (max-width: 760px) {
     .hh { font-size: 17px; }

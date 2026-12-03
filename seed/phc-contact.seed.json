@@ -1,0 +1,167 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "PHC contact"
+  },
+  "collections": [
+    {
+      "slug": "contact_page",
+      "label": "Contact Page",
+      "labelSingular": "Contact Page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Internal title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "hero_eyebrow",
+          "label": "Hero: small label",
+          "type": "string"
+        },
+        {
+          "slug": "hero_title",
+          "label": "Hero: headline",
+          "type": "text"
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Hero: intro",
+          "type": "text"
+        },
+        {
+          "slug": "methods_heading",
+          "label": "Ways to reach us: heading",
+          "type": "string"
+        },
+        {
+          "slug": "methods_text",
+          "label": "Ways to reach us: description",
+          "type": "text"
+        },
+        {
+          "slug": "methods",
+          "label": "Ways to reach us: cards",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "tag",
+                "label": "Small label (e.g. Email, Facebook)",
+                "type": "string"
+              },
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Description",
+                "type": "text"
+              },
+              {
+                "slug": "link_label",
+                "label": "Button text",
+                "type": "string"
+              },
+              {
+                "slug": "link_url",
+                "label": "Button link (https://, mailto: or tel:)",
+                "type": "url"
+              },
+              {
+                "slug": "highlight",
+                "label": "Gold card (true/false)",
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "events_eyebrow",
+          "label": "Events block: small label",
+          "type": "string"
+        },
+        {
+          "slug": "events_fallback_title",
+          "label": "Events block: title when no upcoming events",
+          "type": "string"
+        },
+        {
+          "slug": "events_fallback_text",
+          "label": "Events block: text when no upcoming events",
+          "type": "text"
+        },
+        {
+          "slug": "facebook_url",
+          "label": "Events block: Facebook link",
+          "type": "url"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "contact_page": [
+      {
+        "id": "contact",
+        "slug": "contact",
+        "status": "published",
+        "data": {
+          "title": "Contact page",
+          "hero_eyebrow": "Contact us",
+          "hero_title": "Questions, ideas or a beer to share? Get in touch.",
+          "hero_lead": "Reach out by email, follow along on Facebook, or join the members mailing list for club updates.",
+          "methods_heading": "Ways to reach us",
+          "methods_text": "Pick whatever works best for you.",
+          "methods": [
+            {
+              "tag": "Email",
+              "title": "Email Jon Stika",
+              "text": "Have a question about the club, membership or an event? Send Jon a note.",
+              "link_label": "Email Jon",
+              "link_url": "mailto:physicus1@gmail.com",
+              "highlight": false
+            },
+            {
+              "tag": "Facebook",
+              "title": "Public page",
+              "text": "Follow the club for public events and announcements.",
+              "link_label": "Visit our Facebook page",
+              "link_url": "https://www.facebook.com/PrairieHomebrewingCompanions",
+              "highlight": false
+            },
+            {
+              "tag": "Facebook",
+              "title": "Facebook group",
+              "text": "Follow member activities and buy or sell equipment.",
+              "link_label": "Join the group",
+              "link_url": "https://www.facebook.com/groups/prairiehomebrewingcompanions/",
+              "highlight": false
+            },
+            {
+              "tag": "Members only",
+              "title": "Mailing list",
+              "text": "The main way to get club updates and details on member-only activities.",
+              "link_label": "Join the mailing list",
+              "link_url": "https://groups.io/g/prairiehomebrewers",
+              "highlight": true
+            }
+          ],
+          "events_eyebrow": "PHC events",
+          "events_fallback_title": "New events are on the way",
+          "events_fallback_text": "Follow us on Facebook to hear about the next one.",
+          "facebook_url": "https://www.facebook.com/PrairieHomebrewingCompanions/"
+        }
+      }
+    ]
+  }
+}

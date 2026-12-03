@@ -28,6 +28,17 @@
           "required": true
         },
         {
+          "slug": "style_theme",
+          "label": "Page style",
+          "type": "select",
+          "validation": {
+            "options": [
+              "Classic",
+              "Vampire"
+            ]
+          }
+        },
+        {
           "slug": "color_primary",
           "label": "Color: main",
           "type": "string",

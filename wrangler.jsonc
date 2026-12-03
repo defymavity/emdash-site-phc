@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "emdash-site-phc",
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "phc-emdash-db",
+      "database_id": "16e29a2c-7f7f-4a6c-99a1-f7ab992b96fc"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "phc-emdash-media"
+    }
+  ]
+}

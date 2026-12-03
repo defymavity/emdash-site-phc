@@ -217,7 +217,7 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
   .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid rgba(244, 238, 221, .55); border-radius: 999px; font-size: 15px; font-weight: 600; transition: background .15s, color .15s; }
   .chip:hover { background: #F4EEDD; color: #183D34; }
 
-  .hero { position: relative; padding: clamp(48px, 7vw, 88px) 24px clamp(56px, 7vw, 88px); background: #183D34; color: #F4EEDD; }
+  .hero { position: relative; overflow: hidden; padding: clamp(48px, 7vw, 88px) 24px clamp(56px, 7vw, 88px); background: #183D34; color: #F4EEDD; }
   .hero__band { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
   .hero__band::before { content: ""; width: 100%; max-width: 1530px; height: 541px; margin: 0 auto; background: url("/images/pattern-line.png") center / auto 541px no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); }
   .hero__inner { position: relative; display: flex; flex-direction: column; gap: 28px; max-width: 1200px; margin: 0 auto; }

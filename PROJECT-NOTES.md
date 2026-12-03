@@ -51,3 +51,12 @@ Read this first when picking up work on this project.
 ## Color picker plugin (added)
 - Local native plugin in `plugins/color-picker/` (`index.ts` = plugin definition, `admin.tsx` = React field widget with a swatch + hex input). Registered in `astro.config.mjs` as `phc-colors`.
 - Any `string` field with `"widget": "phc-colors:color"` uses it. The 7 Hoppy Halloween `color_*` fields use it.
+
+## Contact page (added)
+- `src/pages/contact.astro` at `/contact`, styled like Resources. Content from `contact_page` collection (entry slug `contact`): hero text, "Ways to reach us" cards (repeater: tag, title, text, button text/link, gold highlight toggle), and events block fallback text + Facebook link. Bottom block shows the next event from `events`.
+- Defined in `seed/phc-contact.seed.json`. "Contact Us" menu items and the Hoppy Halloween banquet footnote link now go to /contact.
+
+## Hoppy Halloween page styles (added)
+- New `style_theme` select field ("Page style": Classic / Vampire) on `hoppy_halloween`. Vampire adds: Nosifer (h1) + Cinzel fonts, moon + flapping bats in the hero, blood-drip divider, dark velvet cards, red glow buttons. All CSS lives under `.hh--vampire` in hoppyhalloween.astro; colors still come from the 7 color fields.
+- 2026 entry set to Vampire with a dark crimson palette. Classic look restorable by switching Page style (and resetting colors).
+- Base.astro now has `<slot name="head" />` so pages can add fonts/meta to <head>.

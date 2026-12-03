@@ -1,0 +1,159 @@
+---
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import Base from "../layouts/Base.astro";
+
+// Page content comes from Admin > Contact Page > "contact"
+const { entry } = await getEmDashEntry("contact_page", "contact");
+const c: Record<string, any> = entry?.data ?? {};
+const methods: { tag?: string; title: string; text?: string; link_label?: string; link_url?: string; highlight?: boolean }[] =
+  Array.isArray(c.methods) ? c.methods : [];
+
+// "PHC events" block shows the next upcoming event from Admin > Events
+const { entries: events } = await getEmDashCollection("events", { status: "published", orderBy: { event_date: "asc" }, limit: 50 });
+const startOfToday = new Date();
+startOfToday.setHours(0, 0, 0, 0);
+const next = events.find((e) => e.data.event_date && new Date(e.data.event_date) >= startOfToday);
+
+const tz = "America/Chicago";
+const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Date(d).toLocaleDateString("en-US", { ...o, timeZone: tz });
+const isExternal = (url?: string) => /^https?:\/\//i.test(url ?? "");
+---
+<Base title="Contact Us" description={c.hero_lead}>
+
+  <!-- Intro -->
+  <section class="hero">
+    <div class="hero__band" aria-hidden="true"></div>
+    <div class="hero__inner">
+      {c.hero_eyebrow && <p class="eyebrow">{c.hero_eyebrow}</p>}
+      <h1 class="hero__title">{c.hero_title || "Contact us"}</h1>
+      {c.hero_lead && <p class="hero__lead">{c.hero_lead}</p>}
+    </div>
+  </section>
+
+  <!-- Ways to reach us -->
+  {methods.length > 0 && (
+    <section class="section">
+      <div class="section__inner">
+        {(c.methods_heading || c.methods_text) && (
+          <div class="section__intro">
+            {c.methods_heading && <h2 class="section__title">{c.methods_heading}</h2>}
+            {c.methods_text && <p class="section__text">{c.methods_text}</p>}
+          </div>
+        )}
+        <div class="cards">
+          {methods.map((m) => (
+            <article class={`card ${m.highlight ? "card--gold" : "card--light"}`}>
+              <div class="card__body">
+                {m.tag && <span class="card__tag">{m.tag}</span>}
+                <h3 class="card__title">{m.title}</h3>
+                {m.text && <p class="card__text">{m.text}</p>}
+              </div>
+              {m.link_url && (
+                <a class="button button--green" href={m.link_url} {...(isExternal(m.link_url) ? { target: "_blank", rel: "noopener" } : {})}>
+                  {m.link_label || "Learn more"} <span class="button__arrow" aria-hidden="true">{isExternal(m.link_url) ? "↗" : "→"}</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- PHC events (next event from Admin > Events) -->
+  <section class="section section--last" id="phc-events">
+    <div class="section__inner">
+      <div class="event patterned">
+        <div class="event__content">
+          <p class="eyebrow">{c.events_eyebrow || "PHC events"}</p>
+          {next ? (
+            <Fragment>
+              <h2 class="event__title">{next.data.title}</h2>
+              <address class="event__details">
+                <time datetime={new Date(next.data.event_date).toISOString()}>{fmt(next.data.event_date, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}{next.data.time_label && ` at ${next.data.time_label}`}</time>
+                {next.data.location && <Fragment><br>{next.data.location}</Fragment>}
+                {next.data.summary && <Fragment><br>{next.data.summary}</Fragment>}
+              </address>
+            </Fragment>
+          ) : (
+            <Fragment>
+              <h2 class="event__title">{c.events_fallback_title || "New events are on the way"}</h2>
+              {c.events_fallback_text && <p class="event__details">{c.events_fallback_text}</p>}
+            </Fragment>
+          )}
+          <div class="event__actions">
+            <a class="button button--gold" href={next?.data.details_url || "/events"}>{next ? "Event details" : "All events"} <span class="button__arrow" aria-hidden="true">→</span></a>
+            {c.facebook_url && <a class="button button--outline" href={c.facebook_url} target="_blank" rel="noopener">PHC events on Facebook <span aria-hidden="true">↗</span></a>}
+          </div>
+        </div>
+        {next && (
+          <div class="date-tile" aria-hidden="true">
+            <span class="date-tile__weekday">{fmt(next.data.event_date, { weekday: "long" })}</span>
+            <span class="date-tile__day">{fmt(next.data.event_date, { day: "numeric" })}</span>
+            <span class="date-tile__month">{fmt(next.data.event_date, { month: "long" })}</span>
+            {next.data.time_label && <span class="date-tile__time">{next.data.time_label}</span>}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .hero, .section, .hero *, .section * { box-sizing: border-box; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: "Montserrat", system-ui, sans-serif; font-weight: 700; }
+  .eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #BF9D5E; }
+
+  .patterned { position: relative; overflow: hidden; }
+  .patterned::before { content: ""; position: absolute; inset: 0; background: url("/images/pattern-line.png") center / cover no-repeat; pointer-events: none; }
+  .patterned > * { position: relative; }
+
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 999px; font-size: 18px; font-weight: 700; transition: transform .15s ease, box-shadow .15s ease; }
+  .button:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 rgba(10, 30, 25, .55); }
+  .button--gold { background: #BF9D5E; color: #183D34; }
+  .button--green { background: #183D34; color: #F4EEDD; align-self: flex-start; min-height: 50px; padding: 0 24px; font-size: 17px; }
+  .button--outline { border: 2px solid #F4EEDD; }
+  .button__arrow { display: inline-block; transition: transform .15s ease; }
+  .button:hover .button__arrow { transform: translateX(4px); }
+
+  .hero { position: relative; overflow: hidden; padding: clamp(48px, 7vw, 88px) 24px clamp(56px, 7vw, 88px); background: #183D34; color: #F4EEDD; }
+  .hero__band { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
+  .hero__band::before { content: ""; width: 100%; max-width: 1530px; height: 541px; margin: 0 auto; background: url("/images/pattern-line.png") center / auto 541px no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); }
+  .hero__inner { position: relative; display: flex; flex-direction: column; gap: 28px; max-width: 1200px; margin: 0 auto; }
+  .hero__title { max-width: 820px; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+  .hero__lead { max-width: 600px; font-size: 20px; color: #D5E0D8; text-wrap: pretty; }
+
+  .section { padding: clamp(56px, 7vw, 88px) 24px 0; }
+  .section--last { padding-bottom: 104px; }
+  .section__inner { max-width: 1200px; margin: 0 auto; }
+  .section__intro { display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin-bottom: 36px; }
+  .section__title { font-size: clamp(28px, 3vw, 36px); line-height: 1.1; letter-spacing: -0.025em; }
+  .section__text { font-size: 17px; color: #34493F; text-wrap: pretty; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
+  .card { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(24px, 2.6vw, 32px); border-radius: 24px; min-height: 300px; transition: transform .2s ease; }
+  .card:hover { transform: translateY(-6px); }
+  .card--light { background: #FBF8EF; border: 2px solid #183D34; color: #183D34; }
+  .card--gold { background: #BF9D5E; color: #183D34; }
+  .card__body { display: flex; flex-direction: column; gap: 14px; }
+  .card__tag { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #183D34; color: #F4EEDD; font-family: "Montserrat", system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .card__title { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; }
+  .card__text { font-size: 17px; color: #34493F; text-wrap: pretty; }
+  .card--gold .card__text { color: #183D34; }
+
+  .event { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); align-items: center; gap: 40px; padding: clamp(32px, 6vw, 72px); border-radius: 28px; background: #183D34; color: #F4EEDD; }
+  .event__content { display: flex; flex-direction: column; gap: 20px; }
+  .event__title { font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; }
+  .event__details { font-size: 20px; font-style: normal; color: #D5E0D8; text-wrap: pretty; }
+  .event__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
+
+  .date-tile { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; max-width: 280px; padding: 28px 24px; border-radius: 24px; background: #BF9D5E; color: #183D34; font-family: "Montserrat", system-ui, sans-serif; text-align: center; }
+  .date-tile__weekday { font-size: 16px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .date-tile__day { font-size: 112px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .date-tile__month { font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .date-tile__time { margin-top: 10px; font-family: "DM Sans", system-ui, sans-serif; font-size: 17px; font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
