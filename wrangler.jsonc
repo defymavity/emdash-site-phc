@@ -15,5 +15,11 @@
       "binding": "MEDIA",
       "bucket_name": "phc-emdash-media"
     }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "10fe99338bcf4233aa8adc2fe8de69de"
+    }
   ]
 }
