@@ -1,45 +1,11 @@
 {
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "PHC starter"
+  },
   "settings": {
     "title": "Prairie Homebrewing Companions",
     "tagline": "Fargo–Moorhead's homebrew club."
-  },
-  "menus": [
-    {
-      "name": "primary",
-      "label": "Primary navigation",
-      "items": [
-        { "type": "custom", "label": "About", "url": "/#about" },
-        { "type": "custom", "label": "Events", "url": "/#events" },
-        { "type": "custom", "label": "Hoppy Halloween", "url": "/#halloween" },
-        { "type": "custom", "label": "Resources", "url": "/#resources" },
-        { "type": "custom", "label": "Contact Us", "url": "#contact" }
-      ]
-    },
-    {
-      "name": "header_cta",
-      "label": "Header button",
-      "items": [
-        { "type": "custom", "label": "Join us", "url": "/#join" }
-      ]
-    },
-    {
-      "name": "footer_explore",
-      "label": "Explore",
-      "items": [
-        { "type": "custom", "label": "About & membership", "url": "/#about" },
-        { "type": "custom", "label": "Award of Brewing", "url": "/#award" },
-        { "type": "custom", "label": "Events", "url": "/#events" },
-        { "type": "custom", "label": "Great Beer Near Here", "url": "/#resources" }
-      ]
-    },
-    {
-      "name": "footer_contact",
-      "label": "Say hello",
-      "items": [
-        { "type": "custom", "label": "[CLUB EMAIL]", "url": "mailto:[CLUB EMAIL]" },
-        { "type": "custom", "label": "[FACEBOOK / SOCIAL LINK]", "url": "#" },
-        { "type": "custom", "label": "Contact Us", "url": "#contact" }
-      ]
-    }
-  ]
+  }
 }
