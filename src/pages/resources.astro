@@ -5,6 +5,8 @@ import Base from "../layouts/Base.astro";
 // Page text comes from Admin > Resources Page > "resources"
 const { entry } = await getEmDashEntry("resources_page", "resources");
 const r: Record<string, any> = entry?.data ?? {};
+// Inline editing markers (only active when Edit mode is on)
+const ed: Record<string, any> = entry?.edit ?? {};
 
 // Links come from Admin > Resource Links, grouped by Category
 const { entries: allLinks } = await getEmDashCollection("resources", { status: "published", limit: 500 });
@@ -40,16 +42,16 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
   <section class="hero">
     <div class="hero__band" aria-hidden="true"></div>
     <div class="hero__inner">
-      {r.hero_eyebrow && <p class="eyebrow">{r.hero_eyebrow}</p>}
-      <h1 class="hero__title">{r.hero_title}</h1>
-      {r.hero_lead && <p class="hero__lead">{r.hero_lead}</p>}
+      {r.hero_eyebrow && <p class="eyebrow"><span {...ed.hero_eyebrow}>{r.hero_eyebrow}</span></p>}
+      <h1 class="hero__title"><span {...ed.hero_title}>{r.hero_title}</span></h1>
+      {r.hero_lead && <p class="hero__lead"><span {...ed.hero_lead}>{r.hero_lead}</span></p>}
       <nav class="hero__nav" aria-label="On this page">
-        {associations.length > 0 && <a class="chip" href="#associations">{r.associations_title}</a>}
-        {clubs.length > 0 && <a class="chip" href="#clubs">{r.clubs_title}</a>}
-        <a class="chip" href="#supplies">{r.supplies_title}</a>
-        {reading.length > 0 && <a class="chip" href="#reading">{r.reading_title}</a>}
-        {(breweriesND.length + breweriesMN.length) > 0 && <a class="chip" href="#breweries">{r.breweries_title}</a>}
-        <a class="chip" href="#phc-events">{r.events_eyebrow || "PHC events"}</a>
+        {associations.length > 0 && <a class="chip" href="#associations"><span {...ed.associations_title}>{r.associations_title}</span></a>}
+        {clubs.length > 0 && <a class="chip" href="#clubs"><span {...ed.clubs_title}>{r.clubs_title}</span></a>}
+        <a class="chip" href="#supplies"><span {...ed.supplies_title}>{r.supplies_title}</span></a>
+        {reading.length > 0 && <a class="chip" href="#reading"><span {...ed.reading_title}>{r.reading_title}</span></a>}
+        {(breweriesND.length + breweriesMN.length) > 0 && <a class="chip" href="#breweries"><span {...ed.breweries_title}>{r.breweries_title}</span></a>}
+        <a class="chip" href="#phc-events"><span {...ed.events_eyebrow}>{r.events_eyebrow || "PHC events"}</span></a>
       </nav>
     </div>
   </section>
@@ -67,7 +69,7 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
         <ul class="split__body link-list">
           {sec.links.map((l) => (
             <li><a class="link-row" href={l.data.url} target="_blank" rel="noopener">
-              <span class="link-row__name">{l.data.title} {l.data.meta && <span class="link-row__meta">{l.data.meta}</span>}</span>
+              <span class="link-row__name">{l.data.title} {l.data.meta && <span class="link-row__meta"><span {...l.edit?.meta}>{l.data.meta}</span></span>}</span>
               <span class="link-row__url">{domain(l.data.url)} <span class="external" aria-hidden="true">↗</span></span></a></li>
           ))}
         </ul>
@@ -79,16 +81,16 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
   <section class="section" id="supplies">
     <div class="section__inner split">
       <div class="split__intro">
-        <h2 class="section__title">{r.supplies_title}</h2>
-        {r.supplies_text && <p class="section__text">{r.supplies_text}</p>}
+        <h2 class="section__title"><span {...ed.supplies_title}>{r.supplies_title}</span></h2>
+        {r.supplies_text && <p class="section__text"><span {...ed.supplies_text}>{r.supplies_text}</span></p>}
       </div>
       <div class="split__body split__body--stack">
         {r.shop_name && (
           <article class="feature-card patterned">
-            {r.shop_tag && <span class="feature-card__tag">{r.shop_tag}</span>}
-            <h3 class="feature-card__title">{r.shop_name}</h3>
-            {r.shop_text && <p class="feature-card__text">{r.shop_text}</p>}
-            {r.shop_address && <address class="feature-card__address">{r.shop_address}</address>}
+            {r.shop_tag && <span class="feature-card__tag"><span {...ed.shop_tag}>{r.shop_tag}</span></span>}
+            <h3 class="feature-card__title"><span {...ed.shop_name}>{r.shop_name}</span></h3>
+            {r.shop_text && <p class="feature-card__text"><span {...ed.shop_text}>{r.shop_text}</span></p>}
+            {r.shop_address && <address class="feature-card__address"><span {...ed.shop_address}>{r.shop_address}</span></address>}
             <div class="feature-card__actions">
               {r.shop_phone && <a class="button button--small button--gold" href={tel(r.shop_phone)}>Call {r.shop_phone}</a>}
               {r.shop_link_url && <a class="button button--small button--outline" href={r.shop_link_url} target="_blank" rel="noopener">{r.shop_link_label || "Website"} <span aria-hidden="true">↗</span></a>}
@@ -99,7 +101,7 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
           <ul class="link-list">
             {suppliers.map((l) => (
               <li><a class="link-row" href={l.data.url} target="_blank" rel="noopener">
-                <span class="link-row__name">{l.data.title} {l.data.meta && <span class="link-row__meta">{l.data.meta}</span>}</span>
+                <span class="link-row__name">{l.data.title} {l.data.meta && <span class="link-row__meta"><span {...l.edit?.meta}>{l.data.meta}</span></span>}</span>
                 <span class="link-row__url">{domain(l.data.url)} <span class="external" aria-hidden="true">↗</span></span></a></li>
             ))}
           </ul>
@@ -113,13 +115,13 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
     <section class="section" id="reading">
       <div class="section__inner split">
         <div class="split__intro">
-          <h2 class="section__title">{r.reading_title}</h2>
-          {r.reading_text && <p class="section__text">{r.reading_text}</p>}
+          <h2 class="section__title"><span {...ed.reading_title}>{r.reading_title}</span></h2>
+          {r.reading_text && <p class="section__text"><span {...ed.reading_text}>{r.reading_text}</span></p>}
         </div>
         <ul class="split__body link-list">
           {reading.map((l) => (
             <li><a class="link-row" href={l.data.url} target="_blank" rel="noopener">
-              <span class="link-row__name">{l.data.title} {l.data.meta && <span class="link-row__meta">{l.data.meta}</span>}</span>
+              <span class="link-row__name">{l.data.title} {l.data.meta && <span class="link-row__meta"><span {...l.edit?.meta}>{l.data.meta}</span></span>}</span>
               <span class="link-row__url">{domain(l.data.url)} <span class="external" aria-hidden="true">↗</span></span></a></li>
           ))}
         </ul>
@@ -132,8 +134,8 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
     <section class="section" id="breweries">
       <div class="section__inner">
         <div class="brewery-intro">
-          <h2 class="section__title">{r.breweries_title}</h2>
-          {r.breweries_text && <p class="section__text">{r.breweries_text}</p>}
+          <h2 class="section__title"><span {...ed.breweries_title}>{r.breweries_title}</span></h2>
+          {r.breweries_text && <p class="section__text"><span {...ed.breweries_text}>{r.breweries_text}</span></p>}
         </div>
         <div class="brewery-grid">
           {[
@@ -144,7 +146,7 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
               <h3 class="brewery-card__title" id={g.id}>{g.label}</h3>
               <ul class="brewery-list">
                 {g.list.map((b) => (
-                  <li><a class="brewery-row" href={b.data.url} target="_blank" rel="noopener"><span><span class="brewery-row__name">{b.data.title}</span>{b.data.meta && <span class="brewery-row__town">{b.data.meta}</span>}</span><span class="external" aria-hidden="true">↗</span></a></li>
+                  <li><a class="brewery-row" href={b.data.url} target="_blank" rel="noopener"><span><span class="brewery-row__name"><span {...b.edit?.title}>{b.data.title}</span></span>{b.data.meta && <span class="brewery-row__town"><span {...b.edit?.meta}>{b.data.meta}</span></span>}</span><span class="external" aria-hidden="true">↗</span></a></li>
                 ))}
               </ul>
             </section>
@@ -159,14 +161,14 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
     <div class="section__inner">
       <div class="event patterned">
         <div class="event__content">
-          <p class="eyebrow">{r.events_eyebrow || "PHC events"}</p>
+          <p class="eyebrow"><span {...ed.events_eyebrow}>{r.events_eyebrow || "PHC events"}</span></p>
           {next ? (
             <Fragment>
-              <h2 class="event__title">{next.data.title}</h2>
+              <h2 class="event__title"><span {...next.edit?.title}>{next.data.title}</span></h2>
               <address class="event__details">
                 <time datetime={new Date(next.data.event_date).toISOString()}>{fmt(next.data.event_date, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}{next.data.time_label && ` at ${next.data.time_label}`}</time>
-                {next.data.location && <Fragment><br>{next.data.location}</Fragment>}
-                {next.data.summary && <Fragment><br>{next.data.summary}</Fragment>}
+                {next.data.location && <Fragment><br><span {...next.edit?.location}>{next.data.location}</span></Fragment>}
+                {next.data.summary && <Fragment><br><span {...next.edit?.summary}>{next.data.summary}</span></Fragment>}
               </address>
             </Fragment>
           ) : (
@@ -185,7 +187,7 @@ const tel = (phone?: string) => "tel:+1" + String(phone ?? "").replace(/\D/g, ""
             <span class="date-tile__weekday">{fmt(next.data.event_date, { weekday: "long" })}</span>
             <span class="date-tile__day">{fmt(next.data.event_date, { day: "numeric" })}</span>
             <span class="date-tile__month">{fmt(next.data.event_date, { month: "long" })}</span>
-            {next.data.time_label && <span class="date-tile__time">{next.data.time_label}</span>}
+            {next.data.time_label && <span class="date-tile__time"><span {...next.edit?.time_label}>{next.data.time_label}</span></span>}
           </div>
         )}
       </div>

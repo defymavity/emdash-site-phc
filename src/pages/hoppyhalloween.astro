@@ -10,6 +10,8 @@ const { entries } = await getEmDashCollection("hoppy_halloween", {
   limit: 1,
 });
 const hh: Record<string, any> = entries[0]?.data ?? {};
+// Inline editing markers (only active when Edit mode is on)
+const hhEd: Record<string, any> = entries[0]?.edit ?? {};
 
 // Theme colors (only valid hex codes are used; otherwise the default is kept)
 const hex = (v: unknown, fallback: string) =>
@@ -56,8 +58,8 @@ const longDate = (d: Date) => new Date(d).toLocaleDateString("en-US", { weekday:
             ))}
           </div>
         )}
-        <h1>{hh.hero_title || "Hoppy Halloween Challenge"}</h1>
-        {hh.hero_subtitle && <p>{hh.hero_subtitle}</p>}
+        <h1><span {...hhEd.hero_title}>{hh.hero_title || "Hoppy Halloween Challenge"}</span></h1>
+        {hh.hero_subtitle && <p><span {...hhEd.hero_subtitle}>{hh.hero_subtitle}</span></p>}
       </div>
       {vampire && (
         <svg class="drips" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
@@ -69,9 +71,9 @@ const longDate = (d: Date) => new Date(d).toLocaleDateString("en-US", { weekday:
     {(hh.intro || hh.button_label) && (
       <div class="band">
         <div class="wrap">
-          {hh.intro && <p>{hh.intro}</p>}
-          {hh.button_label && <a class="hh-btn" href={hh.button_url || "#"}>{hh.button_label}</a>}
-          {hh.button_note && <small>{hh.button_note}</small>}
+          {hh.intro && <p><span {...hhEd.intro}>{hh.intro}</span></p>}
+          {hh.button_label && <a class="hh-btn" href={hh.button_url || "#"}><span {...hhEd.button_label}>{hh.button_label}</span></a>}
+          {hh.button_note && <small><span {...hhEd.button_note}>{hh.button_note}</span></small>}
         </div>
       </div>
     )}
@@ -92,12 +94,12 @@ const longDate = (d: Date) => new Date(d).toLocaleDateString("en-US", { weekday:
 
       {(hh.venue_name || schedule.length > 0) && (
         <section class="block" id="banquet">
-          {hh.banquet_heading && <h2>{hh.banquet_heading}</h2>}
+          {hh.banquet_heading && <h2><span {...hhEd.banquet_heading}>{hh.banquet_heading}</span></h2>}
           <div class="two-col">
             <div class="hh-card venue">
-              {hh.banquet_date && <p class="date">{hh.banquet_date}</p>}
+              {hh.banquet_date && <p class="date"><span {...hhEd.banquet_date}>{hh.banquet_date}</span></p>}
               <address>
-                {hh.venue_name && <strong>{hh.venue_name}</strong>}
+                {hh.venue_name && <strong><span {...hhEd.venue_name}>{hh.venue_name}</span></strong>}
                 {addressLines.map((line, i) => <Fragment>{line}{i < addressLines.length - 1 && <br>}</Fragment>)}
               </address>
             </div>
@@ -110,11 +112,11 @@ const longDate = (d: Date) => new Date(d).toLocaleDateString("en-US", { weekday:
             )}
           </div>
           {(hh.banquet_note || hh.banquet_note_link_label) && (
-            <p class="note">{hh.banquet_note} {hh.banquet_note_link_label && <a href={hh.banquet_note_link_url || "#"}>{hh.banquet_note_link_label}</a>}</p>
+            <p class="note">{hh.banquet_note} {hh.banquet_note_link_label && <a href={hh.banquet_note_link_url || "#"}><span {...hhEd.banquet_note_link_label}>{hh.banquet_note_link_label}</span></a>}</p>
           )}
           {hh.callout_text && (
             <div class="callout">
-              <p>{hh.callout_text} {hh.callout_link_label && <a href={hh.callout_link_url || "#"} target="_blank" rel="noopener">{hh.callout_link_label}</a>}</p>
+              <p>{hh.callout_text} {hh.callout_link_label && <a href={hh.callout_link_url || "#"} target="_blank" rel="noopener"><span {...hhEd.callout_link_label}>{hh.callout_link_label}</span></a>}</p>
             </div>
           )}
         </section>
@@ -122,12 +124,12 @@ const longDate = (d: Date) => new Date(d).toLocaleDateString("en-US", { weekday:
 
       {hh.questions_heading && (
         <section class="questions" id="questions">
-          <h2>{hh.questions_heading}</h2>
+          <h2><span {...hhEd.questions_heading}>{hh.questions_heading}</span></h2>
           {(hh.questions_text || hh.questions_link_label) && (
-            <p>{hh.questions_text} {hh.questions_link_label && <a href={hh.questions_link_url || "#"}>{hh.questions_link_label}</a>}.</p>
+            <p>{hh.questions_text} {hh.questions_link_label && <a href={hh.questions_link_url || "#"}><span {...hhEd.questions_link_label}>{hh.questions_link_label}</span></a>}.</p>
           )}
           {(hh.history_text || hh.history_link_label) && (
-            <p class="history">{hh.history_text} {hh.history_link_label && <a href={hh.history_link_url || "#"} target="_blank" rel="noopener">{hh.history_link_label}</a>}.</p>
+            <p class="history">{hh.history_text} {hh.history_link_label && <a href={hh.history_link_url || "#"} target="_blank" rel="noopener"><span {...hhEd.history_link_label}>{hh.history_link_label}</span></a>}.</p>
           )}
         </section>
       )}

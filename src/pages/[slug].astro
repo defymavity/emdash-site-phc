@@ -71,9 +71,9 @@ const display = "font-family:'Montserrat',system-ui,sans-serif;font-weight:700";
                 <span style="font-size:30px;margin-top:4px">{day(ev.data.event_date)}</span>
               </div>
               <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px">
-                <h2 style={`margin:0;${display};font-size:24px;line-height:1.2`}>{ev.data.title}</h2>
+                <h2 style={`margin:0;${display};font-size:24px;line-height:1.2`}><span {...ev.edit?.title}>{ev.data.title}</span></h2>
                 <span style="font-size:16px;font-weight:600;color:#4B5E57">{[fullDate(ev.data.event_date), ev.data.time_label, ev.data.location].filter(Boolean).join(" · ")}</span>
-                {ev.data.summary && <p style="margin:6px 0 0;font-size:18px;text-wrap:pretty">{ev.data.summary}</p>}
+                {ev.data.summary && <p style="margin:6px 0 0;font-size:18px;text-wrap:pretty"><span {...ev.edit?.summary}>{ev.data.summary}</span></p>}
                 {ev.data.details_url && <a href={ev.data.details_url} style="display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-weight:700;font-size:16px">More details <span class="arrow" aria-hidden="true">→</span></a>}
               </div>
             </div>

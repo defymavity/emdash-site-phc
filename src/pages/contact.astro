@@ -5,6 +5,8 @@ import Base from "../layouts/Base.astro";
 // Page content comes from Admin > Contact Page > "contact"
 const { entry } = await getEmDashEntry("contact_page", "contact");
 const c: Record<string, any> = entry?.data ?? {};
+// Inline editing markers (only active when Edit mode is on)
+const ed: Record<string, any> = entry?.edit ?? {};
 const methods: { tag?: string; title: string; text?: string; link_label?: string; link_url?: string; highlight?: boolean }[] =
   Array.isArray(c.methods) ? c.methods : [];
 
@@ -24,9 +26,9 @@ const isExternal = (url?: string) => /^https?:\/\//i.test(url ?? "");
   <section class="hero">
     <div class="hero__band" aria-hidden="true"></div>
     <div class="hero__inner">
-      {c.hero_eyebrow && <p class="eyebrow">{c.hero_eyebrow}</p>}
-      <h1 class="hero__title">{c.hero_title || "Contact us"}</h1>
-      {c.hero_lead && <p class="hero__lead">{c.hero_lead}</p>}
+      {c.hero_eyebrow && <p class="eyebrow"><span {...ed.hero_eyebrow}>{c.hero_eyebrow}</span></p>}
+      <h1 class="hero__title"><span {...ed.hero_title}>{c.hero_title || "Contact us"}</span></h1>
+      {c.hero_lead && <p class="hero__lead"><span {...ed.hero_lead}>{c.hero_lead}</span></p>}
     </div>
   </section>
 
@@ -36,8 +38,8 @@ const isExternal = (url?: string) => /^https?:\/\//i.test(url ?? "");
       <div class="section__inner">
         {(c.methods_heading || c.methods_text) && (
           <div class="section__intro">
-            {c.methods_heading && <h2 class="section__title">{c.methods_heading}</h2>}
-            {c.methods_text && <p class="section__text">{c.methods_text}</p>}
+            {c.methods_heading && <h2 class="section__title"><span {...ed.methods_heading}>{c.methods_heading}</span></h2>}
+            {c.methods_text && <p class="section__text"><span {...ed.methods_text}>{c.methods_text}</span></p>}
           </div>
         )}
         <div class="cards">
@@ -65,20 +67,20 @@ const isExternal = (url?: string) => /^https?:\/\//i.test(url ?? "");
     <div class="section__inner">
       <div class="event patterned">
         <div class="event__content">
-          <p class="eyebrow">{c.events_eyebrow || "PHC events"}</p>
+          <p class="eyebrow"><span {...ed.events_eyebrow}>{c.events_eyebrow || "PHC events"}</span></p>
           {next ? (
             <Fragment>
-              <h2 class="event__title">{next.data.title}</h2>
+              <h2 class="event__title"><span {...next.edit?.title}>{next.data.title}</span></h2>
               <address class="event__details">
                 <time datetime={new Date(next.data.event_date).toISOString()}>{fmt(next.data.event_date, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}{next.data.time_label && ` at ${next.data.time_label}`}</time>
-                {next.data.location && <Fragment><br>{next.data.location}</Fragment>}
-                {next.data.summary && <Fragment><br>{next.data.summary}</Fragment>}
+                {next.data.location && <Fragment><br><span {...next.edit?.location}>{next.data.location}</span></Fragment>}
+                {next.data.summary && <Fragment><br><span {...next.edit?.summary}>{next.data.summary}</span></Fragment>}
               </address>
             </Fragment>
           ) : (
             <Fragment>
-              <h2 class="event__title">{c.events_fallback_title || "New events are on the way"}</h2>
-              {c.events_fallback_text && <p class="event__details">{c.events_fallback_text}</p>}
+              <h2 class="event__title"><span {...ed.events_fallback_title}>{c.events_fallback_title || "New events are on the way"}</span></h2>
+              {c.events_fallback_text && <p class="event__details"><span {...ed.events_fallback_text}>{c.events_fallback_text}</span></p>}
             </Fragment>
           )}
           <div class="event__actions">
@@ -91,7 +93,7 @@ const isExternal = (url?: string) => /^https?:\/\//i.test(url ?? "");
             <span class="date-tile__weekday">{fmt(next.data.event_date, { weekday: "long" })}</span>
             <span class="date-tile__day">{fmt(next.data.event_date, { day: "numeric" })}</span>
             <span class="date-tile__month">{fmt(next.data.event_date, { month: "long" })}</span>
-            {next.data.time_label && <span class="date-tile__time">{next.data.time_label}</span>}
+            {next.data.time_label && <span class="date-tile__time"><span {...next.edit?.time_label}>{next.data.time_label}</span></span>}
           </div>
         )}
       </div>
